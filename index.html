@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHOP PIÈCES DES MOTOS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    #login-section {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #641d04 0%, #662c03 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .login-box {
+      background: #2a2a2a;
+      padding: 40px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      border: 2px solid #6a2107;
+    }
+
+    .login-box h2 {
+      text-align: center;
+      color: #6b2306;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 2px solid #692107;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 15px;
+      background: #6e2106;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .login-box button:hover {
+      background: #632e09;
+    }
+
+    header {
+      background: #2a2a2a;
+      box-shadow: 0 2px 10px rgba(255, 69, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid #4e1905;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+      color: #62230a;
+    }
+
+    .nav-container {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-btn {
+      padding: 12px 28px;
+      background: #6d2207;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 3px 8px rgba(255, 69, 0, 0.4);
+      font-weight: 600;
+    }
+
+    .nav-btn:hover {
+      background: #69320b;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(255, 69, 0, 0.6);
+    }
+
+    .nav-btn.active {
+      background: #572908;
+      box-shadow: 0 4px 10px rgba(255, 107, 0, 0.5);
+    }
+
+    .cart-header {
+      background: #6b350e;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      box-shadow: 0 3px 8px rgba(255, 107, 0, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .cart-header:hover {
+      background: #6a2005;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(81, 24, 4, 0.6);
+    }
+
+    .cart-icon {
+      font-size: 20px;
+    }
+
+    .search-bar {
+      padding: 15px 30px;
+      background: #1a1a1a;
+    }
+
+    .search-bar input {
+      width: 100%;
+      max-width: 600px;
+      padding: 12px 20px;
+      border: 2px solid #60210a;
+      border-radius: 25px;
+      font-size: 16px;
+      outline: none;
+      transition: border 0.3s;
+      background: #2a2a2a;
+      color: #fff;
+    }
+
+    .search-bar input:focus {
+      border: 2px solid #6a3109;
+    }
+
+    .section {
+      padding: 30px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #541b06 0%, #462005 100%);
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+      border-radius: 15px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 30px rgba(255, 69, 0, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+
+    .hero-btn {
+      padding: 15px 40px;
+      background: #2a2a2a;
+      color: #6f280f;
+      border: none;
+      border-radius: 30px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .hero-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .feature {
+      background: #2a2a2a;
+      padding: 30px;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(255, 69, 0, 0.2);
+      transition: transform 0.3s;
+      border: 1px solid #611e06;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature h3 {
+      color: #5c1f09;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .product-card {
+      background: #2a2a2a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(255, 69, 0, 0.2);
+      transition: transform 0.3s;
+      border: 1px solid #481807;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(255, 69, 0, 0.3);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      background: #1a1a1a;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-name {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .product-price {
+      color: #4f1b08;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .product-delivery {
+      color: #512607;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .product-qty {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .product-qty input {
+      width: 60px;
+      padding: 8px;
+      text-align: center;
+      border: 2px solid #431808;
+      border-radius: 6px;
+      font-size: 16px;
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .add-to-cart {
+      width: 100%;
+      padding: 12px;
+      background: #571c06;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .add-to-cart:hover {
+      background: #4e2304;
+    }
+
+    .cart-items {
+      background: #2a2a2a;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(255, 69, 0, 0.2);
+      border: 1px solid #471807;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid #3a3a3a;
+    }
+
+    .cart-item img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .cart-item-price {
+      color: #5f2009;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .cart-item-delivery {
+      color: #4c2103;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .cart-item-qty {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .cart-item-qty input {
+      width: 60px;
+      padding: 8px;
+      text-align: center;
+      border: 2px solid #411707;
+      border-radius: 6px;
+    }
+
+    .cart-item-total {
+      color: #4c2306;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .remove-item {
+      padding: 8px 16px;
+      background: #5e2b06;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .cart-summary {
+      background: #1a1a1a;
+      padding: 25px;
+      margin-top: 30px;
+      border-radius: 10px;
+      text-align: right;
+      border: 1px solid #4f1a07;
+    }
+
+    .cart-summary h3 {
+      color: #4c1b08;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .cart-total {
+      font-size: 32px;
+      color: #431f04;
+      font-weight: bold;
+    }
+
+    .order-btn {
+      margin-top: 20px;
+      padding: 15px 40px;
+      background: #471604;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .order-form {
+      background: #2a2a2a;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(255, 69, 0, 0.2);
+      border: 1px solid #501905;
+    }
+
+    .order-form h3 {
+      color: #5d1e08;
+      margin-bottom: 30px;
+      font-size: 32px;
+      text-align: center;
+    }
+
+    .order-form input {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 2px solid #481807;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .order-form button {
+      width: 100%;
+      padding: 18px;
+      background: #4c1703;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .payment-form {
+      background: #2a2a2a;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(255, 69, 0, 0.2);
+      border: 1px solid #541e0a;
+    }
+
+    .payment-form h3 {
+      color: #4c1b09;
+      margin-bottom: 20px;
+      font-size: 32px;
+      text-align: center;
+    }
+
+    .payment-form p {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 30px;
+      font-size: 18px;
+    }
+
+    .payment-methods {
+      display: grid;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      border: 2px solid #4e1b08;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: #1a1a1a;
+    }
+
+    .payment-option:hover {
+      border-color: #472106;
+      background: #2a2a2a;
+    }
+
+    .payment-option.selected {
+      border-color: #4e2305;
+      background: #3a2a20;
+    }
+
+    .payment-option input {
+      margin-right: 15px;
+      width: 20px;
+      height: 20px;
+    }
+
+    .payment-logo {
+      font-size: 36px;
+      margin-right: 15px;
+    }
+
+    .payment-info h4 {
+      color: #fff;
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .payment-info p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .payment-form input[type="text"] {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 20px;
+      border: 2px solid #4c1703;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .payment-form button {
+      width: 100%;
+      padding: 18px;
+      background: #461503;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .recap {
+      background: #2a2a2a;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(255, 69, 0, 0.2);
+      text-align: center;
+      border: 1px solid #481604;
+    }
+
+    .recap h3 {
+      color: #471603;
+      margin-bottom: 30px;
+      font-size: 36px;
+    }
+
+    .recap-success {
+      color: #472106;
+      font-size: 28px;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .recap-details {
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      border: 1px solid #461604;
+    }
+
+    .recap-total {
+      font-size: 36px;
+      color: #451f03;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .close-btn {
+      padding: 18px 50px;
+      background: #4b2103;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="login-section">
+    <div class="login-box">
+      <h2>Connexion client</h2>
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Mot de passe" required />
+      <button onclick="login()">Se connecter</button>
+    </div>
+  </div>
+
+  <header id="main-header" style="display: none;">
+    <div class="header-top">
+      <div class="logo">SHOP PIÈCES DES MOTOS</div>
+      <div class="nav-container">
+        <button class="nav-btn active" onclick="goSection('home')">Accueil</button>
+        <button class="nav-btn" onclick="goSection('products')">Pièces</button>
+        <button class="cart-header" onclick="goSection('cart')">
+          <span class="cart-icon">🛒</span>
+          <span>Panier (<span id="cartCount">0</span>)</span>
+        </button>
+      </div>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="🔍 Rechercher une pièce..." oninput="filterProducts()" />
+    </div>
+  </header>
+
+  <div id="home-section" class="section active">
+    <div class="hero">
+      <h1>Bienvenue sur SHOP PIÈCES DES MOTOS</h1>
+      <p>Toutes les pièces de moto de qualité pour réparer et maintenir ta moto sont ici</p>
+      <button class="hero-btn" onclick="goSection('products')">Les pièces</button>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <h3>GROUPE N°4</h3>
+        <p>Les membres du groupe</p>
+        <ul>
+          <li>NSHIMBA KASONGO CRISPIN</li>
+          <li>NTAMBO NKULU JENOVIC</li>
+          <li>IMIDI SALAMA EVELYNE</li>
+          <li>NUMBI A MONGA CHIRACK</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="products-section" class="section">
+    <h2 style="text-align: center; color: #ff4500; font-size: 36px; margin-bottom: 30px;">Nos Pièces de Moto</h2>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+
+  <div id="cart-section" class="section">
+    <h2 style="text-align: center; color: #ff4500; font-size: 36px; margin-bottom: 30px;">Votre Panier</h2>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-summary" id="cart-summary" style="display: none;">
+      <h3>Total</h3>
+      <div class="cart-total" id="cart-total">0 FC</div>
+      <button class="order-btn" onclick="goSection('order')">Passer la commande</button>
+    </div>
+  </div>
+
+  <div id="order-section" class="section">
+    <div class="order-form">
+      <h3>Formulaire de commande</h3>
+      <input type="text" id="order-name" placeholder="Nom complet" required />
+      <input type="tel" id="order-phone" placeholder="Numéro de téléphone" required />
+      <input type="text" id="order-address" placeholder="Adresse complète" required />
+      <button onclick="submitOrder()">Valider la commande</button>
+    </div>
+  </div>
+
+  <div id="payment-section" class="section">
+    <div class="payment-form">
+      <h3>Mode de Paiement</h3>
+      <p>Choisissez votre mode de paiement</p>
+      
+      <div class="payment-methods">
+        <div class="payment-option" onclick="selectPayment('orange')">
+          <input type="radio" name="payment" value="orange" id="payment-orange" />
+          <span class="payment-logo">🟠</span>
+          <div class="payment-info">
+            <h4>Orange Money</h4>
+            <p>Paiement via Orange Money</p>
+          </div>
+        </div>
+
+        <div class="payment-option" onclick="selectPayment('mpesa')">
+          <input type="radio" name="payment" value="mpesa" id="payment-mpesa" />
+          <span class="payment-logo">🔴</span>
+          <div class="payment-info">
+            <h4>M-PESA</h4>
+            <p>Paiement via M-PESA</p>
+          </div>
+        </div>
+
+        <div class="payment-option" onclick="selectPayment('airtel')">
+          <input type="radio" name="payment" value="airtel" id="payment-airtel" />
+          <span class="payment-logo">🔴</span>
+          <div class="payment-info">
+            <h4>Airtel Money</h4>
+            <p>Paiement via Airtel Money</p>
+          </div>
+        </div>
+      </div>
+
+      <input type="text" id="payment-phone" placeholder="Numéro de téléphone (ex: +243xxx)" required />
+      <button onclick="processPayment()">Payer maintenant</button>
+    </div>
+  </div>
+
+  <div id="recap-section" class="section">
+    <div class="recap">
+      <h3>Commande validée !</h3>
+      <div class="recap-success">Merci pour votre commande !</div>
+      <div class="recap-details">
+        <p><strong>Nom :</strong> <span id="recap-name"></span></p>
+        <p><strong>Téléphone :</strong> <span id="recap-phone"></span></p>
+        <p><strong>Adresse :</strong> <span id="recap-address"></span></p>
+        <p><strong>Paiement :</strong> <span id="recap-payment"></span></p>
+        <div class="recap-total" id="recap-total">0 FC</div>
+        <p style="color: #ff6b00; font-weight: 600; margin-top: 15px;">Livraison : 5-6 jours</p>
+      </div>
+      <button class="close-btn" onclick="closeOrder()">Fermer</button>
+    </div>
+  </div>
+
+  <script>
+    // 11 PIÈCES DE MOTO avec images Unsplash
+    const PRODUCTS = [
+      { id: 1, name: "Kasque moto (casque)", price: 15500, img: "https://image.made-in-china.com/202f0j00QqugGTzcqlbJ/Motorcycle-Helmet-X14-Full-Face-Racing-Helmet-DOT-Approved-Casco-De-Moto-Capacete.webp", delivery: "5-6 jours" },
+      { id: 2, name: "Pneu moto 175/70", price: 60000, img: "https://image.made-in-china.com/202f0j00AwPomrgykWpu/Motorcycle-Tires-60-80-17-70-80-17-17-Inch-Motorcycle-Tires.webp", delivery: "5-6 jours" },
+      { id: 3, name: "Chaine moto", price: 28000, img: "https://image.made-in-china.com/202f0j00NZeCUARWkTqn/Customized-520-Motorcycle-Chain-for-Sport-and-Street-Bikes-Performance-Focused-Xring-Aftermarket-Replacement.webp", delivery: "5-6 jours" },
+      { id: 4, name: "Disque brake (plat)", price: 6000, img: "https://tse2.mm.bing.net/th/id/OIP.Dnj8ubS6p_7hkmNLJANNSwHaHa?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 5, name: "Amortisseur moto", price: 50000, img: "https://image.made-in-china.com/202f0j00UvHkYVWhbwcD/Motorcycle-Shock-Absorber-Suspension-for-YAMAHA-Dt100-Ty175-Xs40-Xv125.webp", delivery: "5-6 jours" },
+      { id: 6, name: "Miroir (reflecteur)", price: 12000, img: "https://tse2.mm.bing.net/th/id/OIP.rkXk3srYEqHXAG5WsbxJFwHaFk?cb=thfvnextfalcon2&pid=ImgDet&w=207&h=155&c=7&dpr=1.3&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 7, name: "Batterie moto 12V", price: 32000, img: "https://www.bing.com/th?id=OPEC.OrD%2f6FoFrSrYbg474C474&o=5&pid=21.1&w=140&h=160&qlt=100&dpr=1.3&o=2&pcl=f5f5f5", delivery: "5-6 jours" },
+      { id: 8, name: "Cardan moto", price: 4200, img: "https://tse1.mm.bing.net/th/id/OIP.bUwxHL7R2IQM7uEO2bQ0rQAAAA?cb=thfvnextfalcon2&pid=ImgDet&w=185&h=104&c=7&dpr=1.3&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 9, name: "Silencieux (echappement)", price: 5500, img: "https://thfvnext.bing.com/th/id/OIP.PlAXaAR_ofClTulhShB63AHaE8?w=285&h=190&c=7&r=0&o=7&cb=thfvnextfalcon2&dpr=1.3&pid=1.7&rm=3", delivery: "5-6 jours" },
+      { id: 10, name: "Phare moto LED", price: 2200, img: "https://thfvnext.bing.com/th/id/OIP.pwuhtfqCQ5kuuYHDukbzgwHaHa?w=199&h=199&c=7&r=0&o=7&cb=thfvnextfalcon2&dpr=1.3&pid=1.7&rm=3", delivery: "5-6 jours" },
+      { id: 11, name: "Gaz moto (accelerateur)", price: 1500, img: "https://thfvnext.bing.com/th/id/OIP.h09cYd9-15K-Xwwt2SVVkgHaFj?w=267&h=200&c=7&r=0&o=7&cb=thfvnextfalcon2&dpr=1.3&pid=1.7&rm=3", delivery: "5-6 jours" },
+      { id: 12, name: "cylindre", price: 50000, img: "https://thfvnext.bing.com/th/id/OIP._7pIlXYOzdTKs0PrN_SC7wHaHa?o=7&cb=thfvnextfalcon2rm=3&rs=1&pid=ImgDetMain&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 13, name: "Vilebrequin", price: 40000, img: "https://tse2.mm.bing.net/th/id/OIP.UEn1N_kqHqpdMa1avbBfOwHaHa?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 14, name: "Soupapes", price: 4500, img: "https://tse3.mm.bing.net/th/id/OIP.6qvJPRY36KOeTMSx32tDtQHaHa?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 15, name: "Réservoir", price: 30000, img: "https://tse2.mm.bing.net/th/id/OIP.F_jWGvkXNYNr-j70fOa61wHaFE?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 16, name: "Culasse", price: 20000, img: "https://tse1.mm.bing.net/th/id/OIP.sxJ9fTzBasrhWgA2m0Z1NwHaHa?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 17, name: "Jante", price: 20000, img: "https://thfvnext.bing.com/th/id/OIP.qXK8SWzN7RkIRybe2dBYDQHaHa?o=7&cb=thfvnextfalcon2rm=3&rs=1&pid=ImgDetMain&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 18, name: "Klaxon", price: 1500, img: "https://tse4.mm.bing.net/th/id/OIP.f20AP7oNPV8r-WX9tO0nMwHaFs?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 19, name: "Clignotants", price: 1500, img: "https://tse1.mm.bing.net/th/id/OIP.8KHI99gmr9vlB_dZqbBEYwHaHa?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 20, name: "Moteur", price: 60000, img: "https://tse3.mm.bing.net/th/id/OIP.S7UFFNIoa_jL9osEERcSKAHaHa?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 21, name: "Roulement", price: 1500, img: "https://tse1.mm.bing.net/th/id/OIP.8Iqty3ZfugBaw5E_7gOs9QHaHZ?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3", delivery: "5-6 jours" },
+      { id: 22, name: "Chaine tendeur", price: 1500, img: "https://tse4.mm.bing.net/th/id/OIP.N61wB_xBgOtnOxg2gjEkKgHaEK?cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3", delivery: "5-6 jours" }
+    ];
+
+    let cart = [];
+    let selectedPayment = '';
+
+    function login() {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      if (email && password) {
+        document.getElementById('login-section').style.display = 'none';
+        document.getElementById('main-header').style.display = 'block';
+        goSection('home');
+        loadProducts();
+        loadCart();
+      } else {
+        alert("Veuillez remplir email et mot de passe");
+      }
+    }
+
+    function goSection(section) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      
+      document.getElementById(section + '-section').classList.add('active');
+      
+      const btnIndex = ['home', 'products'].indexOf(section);
+      if (btnIndex >= 0) document.querySelectorAll('.nav-btn')[btnIndex].classList.add('active');
+    }
+
+    function loadProducts() {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = '';
+      
+      PRODUCTS.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" class="product-img" />
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div class="product-price">${p.price} FC</div>
+            <div class="product-delivery">${p.delivery}</div>
+            <div class="product-qty">
+              <input type="number" id="qty-${p.id}" value="1" min="1" />
+            </div>
+            <button class="add-to-cart" onclick="addToCart(${p.id})">Ajouter au panier</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterProducts() {
+      const search = document.getElementById('search-input').value.toLowerCase();
+      const cards = document.querySelectorAll('.product-card');
+      
+      cards.forEach(card => {
+        const name = card.querySelector('.product-name').textContent.toLowerCase();
+        card.style.display = name.includes(search) ? 'block' : 'none';
+      });
+    }
+
+    function addToCart(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      const qty = parseInt(document.getElementById(`qty-${id}`).value);
+      
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ 
+          id: product.id, 
+          name: product.name, 
+          price: product.price, 
+          img: product.img, 
+          qty: qty,
+          delivery: product.delivery
+        });
+      }
+      
+      saveCart();
+      updateCartCount();
+      renderCart();
+      alert("Pièce ajoutée au panier !");
+    }
+
+    function updateCartCount() {
+      document.getElementById('cartCount').textContent = cart.length;
+    }
+
+    function saveCart() {
+      localStorage.setItem('motoCart', JSON.stringify(cart));
+    }
+
+    function loadCart() {
+      const saved = localStorage.getItem('motoCart');
+      if (saved) {
+        cart = JSON.parse(saved);
+        updateCartCount();
+        renderCart();
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      const summary = document.getElementById('cart-summary');
+      
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: #aaa; font-size: 20px;">Votre panier est vide</p>';
+        summary.style.display = 'none';
+        return;
+      }
+      
+      container.innerHTML = '';
+      let total = 0;
+      
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+        
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" />
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">${item.price} FC</div>
+            <div class="cart-item-delivery">${item.delivery}</div>
+            <div class="cart-item-qty">
+              <input type="number" value="${item.qty}" min="1" onchange="updateQty(${index}, this.value)" />
+            </div>
+            <div class="cart-item-total">${itemTotal} FC</div>
+          </div>
+          <button class="remove-item" onclick="removeFromCart(${index})">Supprimer</button>
+        `;
+        container.appendChild(div);
+      });
+      
+      document.getElementById('cart-total').textContent = total + ' FC';
+      summary.style.display = 'block';
+    }
+
+    function updateQty(index, qty) {
+      cart[index].qty = parseInt(qty);
+      saveCart();
+      renderCart();
+      updateCartCount();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveCart();
+      renderCart();
+      updateCartCount();
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('order-name').value;
+      const phone = document.getElementById('order-phone').value;
+      const address = document.getElementById('order-address').value;
+      
+      if (!name || !phone || !address) {
+        alert("Veuillez remplir tous les champs");
+        return;
+      }
+      
+      localStorage.setItem('motoOrderName', name);
+      localStorage.setItem('motoOrderPhone', phone);
+      localStorage.setItem('motoOrderAddress', address);
+      
+      goSection('payment');
+    }
+
+    function selectPayment(method) {
+      selectedPayment = method;
+      
+      document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+      document.querySelectorAll('.payment-option')[['orange', 'mpesa', 'airtel'].indexOf(method)].classList.add('selected');
+      
+      document.getElementById(`payment-${method}`).checked = true;
+    }
+
+    function processPayment() {
+      const phone = document.getElementById('payment-phone').value;
+      
+      if (!selectedPayment) {
+        alert("Veuillez choisir un mode de paiement");
+        return;
+      }
+      
+      if (!phone) {
+        alert("Veuillez remplir votre numéro de téléphone");
+        return;
+      }
+      
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      
+      let paymentName = '';
+      if (selectedPayment === 'orange') paymentName = 'Orange Money';
+      else if (selectedPayment === 'mpesa') paymentName = 'M-PESA';
+      else if (selectedPayment === 'airtel') paymentName = 'Airtel Money';
+      
+      document.getElementById('recap-name').textContent = localStorage.getItem('motoOrderName');
+      document.getElementById('recap-phone').textContent = localStorage.getItem('motoOrderPhone');
+      document.getElementById('recap-address').textContent = localStorage.getItem('motoOrderAddress');
+      document.getElementById('recap-payment').textContent = paymentName;
+      document.getElementById('recap-total').textContent = total + ' FC';
+      
+      cart = [];
+      saveCart();
+      updateCartCount();
+      
+      goSection('recap');
+    }
+
+    function closeOrder() {
+      cart = [];
+      saveCart();
+      updateCartCount();
+      goSection('home');
+    }
+
+    window.onload = function() {
+      if (localStorage.getItem('motoCart')) {
+        loadCart();
+      }
+    };
+  </script>
+</body>
+</html>
